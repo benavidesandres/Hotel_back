@@ -13,4 +13,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, String>> handleRoomNotAvailable(RoomNotAvailableException ex) {
         return new ResponseEntity<>(Map.of("error", ex.getMessage()), HttpStatus.BAD_REQUEST);
     }
+
+    // Este código atrapa el error cuando el .orElseThrow() no encuentra el ID
+    @ExceptionHandler(java.util.NoSuchElementException.class)
+    public ResponseEntity<Map<String, String>> handleNotFound(java.util.NoSuchElementException ex) {
+        return new ResponseEntity<>(Map.of("error", "La reserva solicitada no existe o fue eliminada."), HttpStatus.NOT_FOUND);
+    }
 }

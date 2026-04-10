@@ -1,0 +1,18 @@
+### 1. Crear una Reserva
+POST http://localhost:8080/api/hotel/reserve
+Content-Type: application/json
+
+{
+  "checkIn": "2026-04-15",
+  "checkOut": "2026-04-20",
+  "type": "DOUBLE"
+}
+
+### 2. Agregar un servicio extra (Ej: Desayuno para los 5 días)
+POST http://localhost:8080/api/hotel/amenities/1dee8c0e-614c-41c5-ae28-c739c51b960d?type=BREAKFAST
+
+### 3. Hacer Check-In (El huésped llega al hotel y recibe su llave)
+PUT http://localhost:8080/api/hotel/checkin/2a828833-4d5a-42ee-a2c4-5f84da604cc6
+
+### 4. Hacer Check-Out (El huésped se va, liberamos la habitación y generamos la factura)
+PUT http://localhost:8080/api/hotel/checkout/2a828833-4d5a-42ee-a2c4-5f84da604cc6

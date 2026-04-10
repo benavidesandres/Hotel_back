@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/hotel")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class HotelController {
 
     private final HotelFacade hotelFacade;
